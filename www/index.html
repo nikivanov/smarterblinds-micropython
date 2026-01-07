@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmarterBlinds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f7;
+            min-height: 100vh;
+            padding: 20px;
+            color: #1d1d1f;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #1d1d1f;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #86868b;
+            font-size: 15px;
+        }
+
+        /* Manual Controls Section */
+        .controls-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #86868b;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .control-buttons {
+            display: grid;
+            gap: 10px;
+        }
+
+        .control-btn {
+            padding: 18px 18px 18px 60px;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            color: #1d1d1f;
+            position: relative;
+        }
+
+        .control-btn:active {
+            transform: scale(0.98);
+            background: #f5f5f7;
+        }
+
+        .icon {
+            font-size: 32px;
+            opacity: 0.7;
+            width: 32px;
+            text-align: center;
+            position: absolute;
+            left: 18px;
+        }
+
+        /* Section Divider */
+        .divider {
+            height: 1px;
+            background: #d2d2d7;
+            margin: 32px 0 28px 0;
+        }
+
+        /* Schedule Section */
+        .schedule-section {
+            margin-bottom: 20px;
+        }
+
+        .day-card {
+            background: #f5f5f7;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .day-card.enabled {
+            background: #ffffff;
+            border-color: #1d1d1f;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .day-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1d1d1f;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 51px;
+            height: 31px;
+            background: #d2d2d7;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .toggle-switch.active {
+            background: #1d1d1f;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 27px;
+            height: 27px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(20px);
+        }
+
+        .time-input {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border: 1px solid #d2d2d7;
+            border-radius: 10px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            -moz-appearance: textfield;
+            color: #1d1d1f;
+        }
+
+        .time-input:focus {
+            outline: none;
+            border-color: #1d1d1f;
+        }
+
+        .time-input:disabled {
+            background: #f5f5f7;
+            color: #86868b;
+            cursor: not-allowed;
+            border-color: transparent;
+        }
+
+        .timezone-container {
+            margin-bottom: 20px;
+        }
+
+        .timezone-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+
+        .timezone-select {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border: 1px solid #d2d2d7;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #1d1d1f;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        .timezone-select:focus {
+            outline: none;
+            border-color: #1d1d1f;
+        }
+
+        .current-time {
+            margin-top: 12px;
+            padding: 12px;
+            background: #f5f5f7;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            color: #1d1d1f;
+        }
+
+        .current-time-label {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .current-time-value {
+            font-size: 16px;
+            color: #86868b;
+        }
+
+        .save-button {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            background: #1d1d1f;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .save-button:active {
+            transform: scale(0.98);
+            background: #424245;
+        }
+
+        .status-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 20px 32px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            pointer-events: none;
+        }
+
+        .status-message.show {
+            opacity: 1;
+        }
+
+        .status-message.success {
+            background: #3bb07b;
+            color: white;
+        }
+
+        .status-message.info {
+            background: #1d1d1f;
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 0 auto;
+                padding: 20px;
+                border-radius: 0;
+                min-height: 100vh;
+            }
+            
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SmarterBlinds</h1>
+        </div>
+
+        <!-- Manual Controls -->
+        <div class="controls-section">
+            <div class="section-title">Quick Controls</div>
+            <div class="control-buttons">
+                <button class="control-btn" onclick="raiseBlinds()">
+                    <span class="icon">↑</span>
+                    <span>Raise Blinds</span>
+                </button>
+                <button class="control-btn" onclick="lowerBlinds()">
+                    <span class="icon">↓</span>
+                    <span>Lower Blinds</span>
+                </button>
+                <button class="control-btn" onclick="moveToPreset()">
+                    <span class="icon">◐</span>
+                    <span>Move to Preset Position</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Schedule Section -->
+        <div class="schedule-section">
+            <div class="section-title">Weekly Schedule</div>
+
+            <div id="schedule-container">
+                <!-- Days will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <button class="save-button" onclick="saveSchedule()">
+            Save Schedule
+        </button>
+
+        <div id="status-message" class="status-message"></div>
+    </div>
+
+    <script src="jquery-3.7.1.min.js"></script>
+
+    <script>
+        const days = [
+            'Sunday', 'Monday', 'Tuesday', 'Wednesday', 
+            'Thursday', 'Friday', 'Saturday'
+        ];
+
+        // Initialize schedule with default values
+        let schedule = {
+            // current local client timezone
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            items: new Array(),
+        };
+        
+        days.forEach(day => {
+            schedule.items.push({
+                dayOfWeek: day,
+                hour: 7,
+                minute: 0,
+                enabled: false,
+            });
+        });
+
+        // Load saved schedule from memory
+        function loadSchedule() {
+            $.get('/getSchedule', (loadedSchedule) => {
+                console.log(`Schedule loaded: ${loadedSchedule}`);
+                if (loadedSchedule) {
+                    schedule = loadedSchedule;
+                }
+            }).fail(() => {
+                showMessage("Failed to load schedule", "info");
+            }).always(() => {
+                generateUI();
+            });
+        }
+
+        // Generate the UI for all days
+        function generateUI() {
+            const container = document.getElementById('schedule-container');
+            container.innerHTML = '';
+
+            schedule.items.forEach(day => {
+                const dayCard = document.createElement('div');
+                dayCard.className = `day-card ${day.enabled ? 'enabled' : ''}`;
+                
+                dayCard.innerHTML = `
+                    <div class="day-header">
+                        <span class="day-name">${day.dayOfWeek}</span>
+                        <div class="toggle-switch ${day.enabled ? 'active' : ''}" 
+                             onclick="toggleDay('${day.dayOfWeek}')">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <input type="time" 
+                           class="time-input" 
+                           value="${day.hour.toString().padStart(2, '0')}:${day.minute.toString().padStart(2, '0')}"
+                           ${day.enabled ? '' : 'disabled'}
+                           onchange="updateTime('${day.dayOfWeek}', this.value)">
+                `;
+                
+                container.appendChild(dayCard);
+            });
+        }
+
+        // Toggle a day's enabled state
+        function toggleDay(dayOfWeek) {
+            const day = schedule.items.find(d => d.dayOfWeek === dayOfWeek);
+            day.enabled = !day.enabled;
+            generateUI();
+        }
+
+        // Update time for a specific day
+        function updateTime(dayOfWeek, time) {
+            const day = schedule.items.find(d => d.dayOfWeek === dayOfWeek);
+            const hour = parseInt(time.split(':')[0], 10);
+            const minute = parseInt(time.split(':')[1], 10);
+            day.hour = hour;
+            day.minute = minute;
+        }
+
+        // Save the current schedule
+        async function saveSchedule() {
+            $.ajax({
+                type: 'POST',
+                url: '/saveSchedule',
+                data: JSON.stringify(schedule), 
+                contentType: 'application/json',
+                dataType: 'json',
+                success: function(data) {
+                    showMessage('Schedule saved successfully', 'success');
+                },
+                error: function(xhr, status, error) {
+                    showMessage('Failed to save schedule', 'info');
+                }
+            });
+                           
+            console.log('Blinds Schedule:', schedule);
+        }
+
+        // Manual control functions
+        function raiseBlinds() {
+            $.post('/raiseBlinds', {}, () => {
+                showMessage('Raising blinds...', 'info');
+            }).fail(() => {
+                showMessage('Failed to raise blinds', 'info');
+            });
+        }
+
+        function lowerBlinds() {
+            $.post('/lowerBlinds', {}, () => {
+                showMessage('Lowering blinds...', 'info');
+            }).fail(() => {
+                showMessage('Failed to lower blinds', 'info');
+            });
+        }
+
+        function moveToPreset() {
+            $.post('/moveToPreset', {}, () => {
+                showMessage('Moving to preset position...', 'info');
+            }).fail(() => {
+                showMessage('Failed to move to preset position', 'info');
+            });
+        }
+
+        // Show status message
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('status-message');
+            messageEl.textContent = text;
+            messageEl.className = `status-message ${type} show`;
+            
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 2000);
+        }
+
+        // Initialize the app
+        loadSchedule();
+    </script>
+</body>
+</html>

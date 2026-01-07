@@ -1,0 +1,47 @@
+{
+    "timezone": "America/New_York",
+    "items": [
+        {
+            "dayOfWeek": "Sunday",
+            "hour": 7,
+            "minute": 30,
+            "enabled": false
+        },
+        {
+            "dayOfWeek": "Monday",
+            "hour": 7,
+            "minute": 30,
+            "enabled": false
+        },
+        {
+            "dayOfWeek": "Tuesday",
+            "hour": 7,
+            "minute": 30,
+            "enabled": false
+        },
+        {
+            "dayOfWeek": "Wednesday",
+            "hour": 7,
+            "minute": 30,
+            "enabled": false
+        },
+        {
+            "dayOfWeek": "Thursday",
+            "hour": 7,
+            "minute": 30,
+            "enabled": false
+        },
+        {
+            "dayOfWeek": "Friday",
+            "hour": 7,
+            "minute": 30,
+            "enabled": false
+        },
+        {
+            "dayOfWeek": "Saturday",
+            "hour": 7,
+            "minute": 30,
+            "enabled": false
+        }
+    ]
+}
